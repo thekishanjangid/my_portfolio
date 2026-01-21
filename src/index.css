@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-black: #030303;
+  --color-neon-cyan: #00F5FF;
+  --color-neon-purple: #7000FF;
+}
+
+@layer base {
+  body {
+    @apply bg-neon-black text-neon-cyan;
+  }
+}
+
+
+/* Hide default cursor if using custom cursor globally */
+@media (match-media: hover) {
+  body {
+    cursor: none;
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
