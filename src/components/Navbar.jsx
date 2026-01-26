@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useCursor } from "../context/CursorContext";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
@@ -37,103 +36,86 @@ const Navbar = () => {
     >
       <div className="max-w-6xl flex items-center justify-between mx-auto px-4 py-4">
         {/* Logo */}
-        <motion.a
+        <a
           href="#"
-          className="flex items-center"
+          className="flex items-center hover:scale-[1.02] transition-transform"
           onMouseEnter={textEnter}
           onMouseLeave={textLeave}
-          whileHover={{ scale: 1.02 }}
         >
           <span className="text-2xl font-bold text-white">
             KJ<span className="text-neon-cyan">.</span>
           </span>
-        </motion.a>
+        </a>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-1">
           {menuItems.map((item) => (
-            <motion.a
+            <a
               key={item.title}
               href={item.href}
-              className="relative px-4 py-2 text-sm text-zinc-400 hover:text-white transition-colors group"
+              className="relative px-4 py-2 text-sm text-zinc-400 hover:text-white hover:-translate-y-px transition-all group"
               onMouseEnter={textEnter}
               onMouseLeave={textLeave}
-              whileHover={{ y: -1 }}
             >
               {item.title}
               <span className="absolute bottom-1 left-4 right-4 h-px bg-neon-cyan scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-            </motion.a>
+            </a>
           ))}
-          <motion.a
+          <a
             href="#contact"
-            className="ml-4 px-5 py-2 text-sm font-medium text-neon-black bg-neon-cyan rounded-full hover:shadow-glow-cyan transition-all duration-300"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="ml-4 px-5 py-2 text-sm font-medium text-neon-black bg-neon-cyan rounded-full hover:shadow-glow-cyan hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
             onMouseEnter={textEnter}
             onMouseLeave={textLeave}
           >
             Hire Me
-          </motion.a>
+          </a>
         </div>
 
         {/* Mobile Hamburger */}
-        <motion.button
+        <button
           onClick={toggleMenu}
           type="button"
-          className="md:hidden p-2 text-zinc-400 hover:text-neon-cyan transition-colors"
+          className="md:hidden p-2 text-zinc-400 hover:text-neon-cyan active:scale-95 transition-all"
           aria-controls="navbar-mobile"
           aria-expanded={isOpen}
           onMouseEnter={textEnter}
           onMouseLeave={textLeave}
-          whileTap={{ scale: 0.95 }}
         >
           <span className="sr-only">Toggle menu</span>
           {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </motion.button>
+        </button>
       </div>
 
       {/* Mobile Menu Dropdown */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden bg-zinc-950/95 backdrop-blur-xl border-b border-zinc-800/50 overflow-hidden"
+      <div
+        className={`md:hidden bg-zinc-950/95 backdrop-blur-xl border-b border-zinc-800/50 overflow-hidden transition-all duration-300 ${
+          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="px-4 py-6 space-y-1">
+          {menuItems.map((item) => (
+            <a
+              key={item.title}
+              href={item.href}
+              className="block px-4 py-3 text-zinc-300 hover:text-neon-cyan hover:bg-white/5 rounded-lg transition-all"
+              onClick={() => setIsOpen(false)}
+              onMouseEnter={textEnter}
+              onMouseLeave={textLeave}
+            >
+              {item.title}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="block mt-4 px-4 py-3 text-center text-neon-black bg-neon-cyan rounded-lg font-medium"
+            onClick={() => setIsOpen(false)}
+            onMouseEnter={textEnter}
+            onMouseLeave={textLeave}
           >
-            <div className="px-4 py-6 space-y-1">
-              {menuItems.map((item, index) => (
-                <motion.a
-                  key={item.title}
-                  href={item.href}
-                  className="block px-4 py-3 text-zinc-300 hover:text-neon-cyan hover:bg-white/5 rounded-lg transition-all"
-                  onClick={() => setIsOpen(false)}
-                  onMouseEnter={textEnter}
-                  onMouseLeave={textLeave}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  {item.title}
-                </motion.a>
-              ))}
-              <motion.a
-                href="#contact"
-                className="block mt-4 px-4 py-3 text-center text-neon-black bg-neon-cyan rounded-lg font-medium"
-                onClick={() => setIsOpen(false)}
-                onMouseEnter={textEnter}
-                onMouseLeave={textLeave}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                Hire Me
-              </motion.a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            Hire Me
+          </a>
+        </div>
+      </div>
     </nav>
   );
 };

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Github, Linkedin, Twitter, ArrowUpRight, Copy, Check } from "lucide-react";
 import { useCursor } from "../context/CursorContext";
 import { useState } from "react";
@@ -55,20 +54,10 @@ const Contact = () => {
 
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Section Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <motion.span
-            className="text-neon-cyan text-sm tracking-[0.3em] uppercase mb-4 block"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
+        <div className="text-center mb-16">
+          <span className="text-neon-cyan text-sm tracking-[0.3em] uppercase mb-4 block">
             Get in Touch
-          </motion.span>
+          </span>
           <h2
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
             onMouseEnter={textEnter}
@@ -79,19 +68,13 @@ const Contact = () => {
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
           </p>
-        </motion.div>
+        </div>
 
         {/* Main CTA - Email */}
-        <motion.div
-          className="mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-        >
-          <div className="relative p-8 md:p-12 bg-gradient-to-br from-zinc-900/80 to-zinc-900/40 backdrop-blur-sm border border-zinc-800/50 rounded-3xl overflow-hidden group hover:border-neon-cyan/30 transition-all duration-500">
+        <div className="mb-16">
+          <div className="relative p-8 md:p-12 bg-gradient-to-br from-zinc-900/80 to-zinc-900/40 backdrop-blur-sm border border-zinc-800/50 rounded-3xl overflow-hidden group hover:border-neon-cyan/30 transition-all duration-300">
             {/* Background glow on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-neon-cyan/5 to-neon-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-br from-neon-cyan/5 to-neon-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
             <div className="relative z-10 text-center">
               <p className="text-zinc-500 text-sm uppercase tracking-wider mb-4">
@@ -111,11 +94,9 @@ const Contact = () => {
               </a>
 
               {/* Copy button */}
-              <motion.button
+              <button
                 onClick={copyEmail}
-                className="mt-6 px-5 py-2.5 inline-flex items-center gap-2 text-sm text-zinc-400 bg-white/5 border border-zinc-800 rounded-full hover:border-neon-cyan/50 hover:text-neon-cyan transition-all duration-300"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+                className="mt-6 px-5 py-2.5 inline-flex items-center gap-2 text-sm text-zinc-400 bg-white/5 border border-zinc-800 rounded-full hover:border-neon-cyan/50 hover:text-neon-cyan hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
                 onMouseEnter={textEnter}
                 onMouseLeave={textLeave}
               >
@@ -130,27 +111,17 @@ const Contact = () => {
                     Copy email address
                   </>
                 )}
-              </motion.button>
+              </button>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Contact Methods Grid */}
-        <motion.div
-          className="grid md:grid-cols-3 gap-4 mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
+        <div className="grid md:grid-cols-3 gap-4 mb-16">
           {contactMethods.map((method, index) => (
-            <motion.div
+            <div
               key={index}
               className="group p-6 bg-zinc-900/30 backdrop-blur-sm border border-zinc-800/50 rounded-2xl hover:border-neon-cyan/30 transition-all duration-300"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 + index * 0.1 }}
               onMouseEnter={textEnter}
               onMouseLeave={textLeave}
             >
@@ -170,28 +141,21 @@ const Contact = () => {
               ) : (
                 <p className="text-white">{method.value}</p>
               )}
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Social Links */}
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-        >
+        <div className="text-center">
           <p className="text-zinc-500 text-sm uppercase tracking-wider mb-6">
             Connect on social media
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             {socialLinks.map((social, index) => (
-              <motion.a
+              <a
                 key={index}
                 href={social.href}
-                className="group flex items-center gap-3 px-5 py-3 bg-zinc-900/30 border border-zinc-800/50 rounded-xl hover:border-neon-cyan/30 hover:bg-neon-cyan/5 transition-all duration-300"
-                whileHover={{ y: -3 }}
+                className="group flex items-center gap-3 px-5 py-3 bg-zinc-900/30 border border-zinc-800/50 rounded-xl hover:border-neon-cyan/30 hover:bg-neon-cyan/5 hover:-translate-y-1 transition-all duration-300"
                 onMouseEnter={textEnter}
                 onMouseLeave={textLeave}
               >
@@ -201,19 +165,13 @@ const Contact = () => {
                 <span className="text-zinc-300 group-hover:text-white transition-colors">
                   {social.username}
                 </span>
-              </motion.a>
+              </a>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Availability Badge */}
-        <motion.div
-          className="mt-16 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
-        >
+        <div className="mt-16 text-center">
           <div className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-neon-cyan/10 to-neon-purple/10 border border-neon-cyan/20 rounded-full">
             <span className="relative flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -223,7 +181,7 @@ const Contact = () => {
               Currently available for freelance projects
             </span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
