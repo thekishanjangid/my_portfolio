@@ -1,6 +1,25 @@
-import { Github, Linkedin, Twitter, ArrowDown, Mail } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowRight, BadgeCheck, Github, Linkedin, Mail, Sparkles, Twitter } from "lucide-react";
+import Avatar3D from "./Avatar3D";
 import { useCursor } from "../context/CursorContext";
-import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+
+const roles = ["Full Stack Developer", "UI/UX Designer", "Problem Solver", "Creative Technologist"];
+const proofPoints = [
+  { value: "5+", label: "years building products" },
+  { value: "50+", label: "interfaces shipped" },
+  { value: "24h", label: "typical reply time" },
+];
+const techStack = [
+  { name: "React", x: "8%", y: "20%", delay: 0 },
+  { name: "Node", x: "85%", y: "15%", delay: 1 },
+  { name: "TypeScript", x: "6%", y: "70%", delay: 2 },
+  { name: "Next.js", x: "82%", y: "65%", delay: 0.5 },
+  { name: "PostgreSQL", x: "3%", y: "45%", delay: 1.5 },
+  { name: "Tailwind", x: "88%", y: "42%", delay: 2.5 },
+];
 
 const Hero = () => {
   const { textEnter, textLeave } = useCursor();
@@ -9,22 +28,13 @@ const Hero = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
-  const roles = [
-    "Full Stack Developer",
-    "UI/UX Designer",
-    "Problem Solver",
-    "Creative Technologist",
-  ];
-
-  // Fade in on mount
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
-  // Typewriter effect
   useEffect(() => {
     const currentRole = roles[currentRoleIndex];
-    const typeSpeed = isDeleting ? 50 : 100;
+    const typeSpeed = isDeleting ? 30 : 80;
     const pauseTime = 2000;
 
     const timeout = setTimeout(() => {
@@ -34,128 +44,196 @@ const Hero = () => {
         } else {
           setTimeout(() => setIsDeleting(true), pauseTime);
         }
+      } else if (displayText.length > 0) {
+        setDisplayText(displayText.slice(0, -1));
       } else {
-        if (displayText.length > 0) {
-          setDisplayText(displayText.slice(0, -1));
-        } else {
-          setIsDeleting(false);
-          setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-        }
+        setIsDeleting(false);
+        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
       }
     }, typeSpeed);
 
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, currentRoleIndex]);
 
-  const scrollToNext = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center px-4 pt-20 pb-10 relative overflow-hidden">
-      {/* Decorative Lines - static */}
-      <div className="absolute top-1/4 left-10 w-px h-32 bg-gradient-to-b from-transparent via-neon-cyan/30 to-transparent hidden lg:block" />
-      <div className="absolute top-1/3 right-10 w-px h-24 bg-gradient-to-b from-transparent via-neon-purple/30 to-transparent hidden lg:block" />
-
-      {/* Main Content - CSS transitions only */}
+    <section className="relative min-h-screen px-6 pt-28 pb-12 flex items-center justify-center">
+      {/* Decorative Grid Overlay */}
       <div
-        className={`flex flex-col items-center text-center z-10 max-w-4xl transition-all duration-1000 ${
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0, 245, 255, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 245, 255, 0.3) 1px, transparent 1px)",
+          backgroundSize: "80px 80px",
+        }}
+      />
+
+      {/* Floating Tech Stack Pills (GPU accelerated) */}
+      {techStack.map((tech, index) => (
+        <motion.div
+          key={index}
+          className="absolute hidden items-center gap-2 rounded-full border border-white/5 bg-zinc-950/40 backdrop-blur-xs px-3.5 py-1.5 text-[11px] text-zinc-500 lg:flex"
+          style={{
+            left: tech.x,
+            top: tech.y,
+          }}
+          animate={{
+            y: [0, -10, 0],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            delay: tech.delay,
+            ease: "easeInOut",
+          }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-neon-cyan/50 shadow-[0_0_6px_rgba(0,245,255,0.5)]" />
+          {tech.name}
+        </motion.div>
+      ))}
+
+      {/* Hero Grid layout */}
+      <div
+        className={`relative z-10 mx-auto grid max-w-6xl items-center gap-12 transition-all duration-1000 lg:grid-cols-[1.1fr_0.9fr] ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
-        {/* Greeting */}
-        <p className="text-zinc-500 text-sm md:text-base tracking-[0.3em] uppercase mb-6">
-          Welcome to my universe
-        </p>
-
-        {/* Name */}
-        <h1
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4"
-          onMouseEnter={textEnter}
-          onMouseLeave={textLeave}
-        >
-          <span className="text-white">Kishan</span>
-          <span className="text-gradient-cyan-purple ml-4">Jangid</span>
-        </h1>
-
-        {/* Typewriter Role */}
-        <div className="h-12 md:h-14 flex items-center justify-center mb-8">
-          <span className="text-xl md:text-2xl lg:text-3xl font-light text-zinc-300">
-            I'm a{" "}
-          </span>
-          <span className="text-xl md:text-2xl lg:text-3xl font-semibold text-neon-cyan ml-2 min-w-[280px] text-left">
-            {displayText}
-            <span className="inline-block w-[3px] h-7 md:h-8 bg-neon-cyan ml-1 align-middle animate-pulse" />
-          </span>
-        </div>
-
-        {/* Description */}
-        <p className="max-w-2xl text-zinc-400 text-base md:text-lg leading-relaxed mb-10 px-4">
-          Transforming ideas into{" "}
-          <span className="text-white font-medium">exceptional digital experiences</span>.
-          I specialize in building modern, performant applications with a focus on{" "}
-          <span className="text-neon-purple font-medium">elegant design</span> and{" "}
-          <span className="text-neon-cyan font-medium">clean code</span>.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-12">
-          <a
-            href="#contact"
-            className="group relative px-8 py-4 bg-neon-cyan text-neon-black font-semibold rounded-full overflow-hidden transition-all duration-300 hover:shadow-glow-cyan-lg hover:scale-[1.02] active:scale-[0.98]"
-            onMouseEnter={textEnter}
-            onMouseLeave={textLeave}
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              <Mail size={18} />
-              Let's Work Together
+        {/* Left Col - Content */}
+        <div className="text-center lg:text-left">
+          {/* Availability Badge */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-neon-cyan/15 bg-gradient-to-r from-neon-cyan/5 to-neon-purple/5 px-4 py-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
             </span>
-          </a>
+            <span className="text-[12px] font-medium text-zinc-400">Available for select freelance & full-time roles</span>
+            <Sparkles size={12} className="text-neon-cyan" />
+          </div>
 
-          <a
-            href="#projects"
-            className="px-8 py-4 border border-zinc-700 text-zinc-300 font-medium rounded-full hover:border-neon-cyan hover:text-neon-cyan hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+          <p className="mb-4 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.3em] text-zinc-500 lg:justify-start">
+            <span className="h-px w-6 bg-zinc-800" />
+            Building premium digital products
+            <span className="h-px w-6 bg-zinc-800" />
+          </p>
+
+          <h1
+            className="mb-4 text-5xl font-bold tracking-tight leading-none text-white sm:text-6xl md:text-7xl lg:text-8xl"
             onMouseEnter={textEnter}
             onMouseLeave={textLeave}
           >
-            View My Work
-          </a>
-        </div>
+            <span className="relative inline-block">
+              Kishan
+              <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-neon-cyan to-transparent" />
+            </span>
+            <span className="text-gradient-cyan-purple block mt-1">Jangid</span>
+          </h1>
 
-        {/* Social Links */}
-        <div className="flex gap-6">
-          {[
-            { icon: <Github size={20} />, href: "#", label: "GitHub" },
-            { icon: <Linkedin size={20} />, href: "#", label: "LinkedIn" },
-            { icon: <Twitter size={20} />, href: "#", label: "Twitter" },
-          ].map((social, index) => (
+          {/* Typing Role Selector */}
+          <div className="mb-6 inline-flex h-10 items-center justify-center rounded-full border border-white/5 bg-zinc-900/30 px-5 py-2">
+            <span className="text-sm font-light text-zinc-500">{"<"}</span>
+            <span className="mx-2 min-w-[15ch] font-mono text-sm font-medium text-neon-cyan">
+              {displayText}
+              <span className="inline-block h-3.5 w-0.5 animate-pulse align-middle bg-neon-cyan ml-0.5" />
+            </span>
+            <span className="text-sm font-light text-zinc-500">{"/>"}</span>
+          </div>
+
+          <p className="mx-auto mb-8 max-w-lg text-sm leading-relaxed text-zinc-400 lg:mx-0">
+            I design and build polished websites and web apps that help teams look credible,
+            convert better, and move faster. The focus is always the same: clean UX,
+            reliable engineering, and a premium finish.
+          </p>
+
+          {/* Call to Actions */}
+          <div className="mb-10 flex flex-col gap-3.5 sm:flex-row justify-center lg:justify-start">
             <a
-              key={index}
-              href={social.href}
-              aria-label={social.label}
-              className="p-3 rounded-full border border-zinc-800 bg-zinc-900/50 text-zinc-400 hover:text-neon-cyan hover:border-neon-cyan/50 hover:bg-neon-cyan/10 hover:-translate-y-1 transition-all duration-300"
+              href="#contact"
+              className="group relative overflow-hidden rounded-full bg-gradient-to-r from-neon-cyan to-cyan-300 px-8 py-3.5 text-sm font-semibold text-neon-black transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-cyan active:scale-[0.98]"
               onMouseEnter={textEnter}
               onMouseLeave={textLeave}
             >
-              {social.icon}
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                <Mail size={16} />
+                Hire Me
+                <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-300" />
+              </span>
             </a>
-          ))}
+
+            <a
+              href="#projects"
+              className="group relative overflow-hidden rounded-full border border-zinc-800 px-8 py-3.5 text-sm font-medium text-zinc-300 transition-all duration-300 hover:scale-[1.02] hover:border-neon-cyan/50 hover:bg-neon-cyan/5 hover:text-white active:scale-[0.98]"
+              onMouseEnter={textEnter}
+              onMouseLeave={textLeave}
+            >
+              <span className="relative z-10">See Selected Work</span>
+            </a>
+          </div>
+
+          {/* Proof Points Grid */}
+          <div className="mx-auto mb-8 grid max-w-md grid-cols-3 gap-3 lg:mx-0">
+            {proofPoints.map((item) => (
+              <div key={item.label} className="rounded-2xl border border-white/5 bg-zinc-900/10 px-4 py-4 text-center backdrop-blur-xs">
+                <div className="text-xl font-bold text-white tracking-tight">{item.value}</div>
+                <div className="mt-0.5 text-[11px] text-zinc-500">{item.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            {[
+              { icon: <Github size={16} />, href: "#", label: "GitHub" },
+              { icon: <Linkedin size={16} />, href: "#", label: "LinkedIn" },
+              { icon: <Twitter size={16} />, href: "#", label: "Twitter" },
+            ].map((social, index) => (
+              <a
+                key={index}
+                href={social.href}
+                aria-label={social.label}
+                className="group flex items-center gap-2 rounded-full border border-zinc-900 bg-zinc-950/20 px-4 py-2 text-xs text-zinc-400 transition-all duration-300 hover:border-neon-cyan/35 hover:bg-neon-cyan/5 hover:text-neon-cyan"
+                onMouseEnter={textEnter}
+                onMouseLeave={textLeave}
+              >
+                {social.icon}
+                <span className="hidden sm:block">{social.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Col - 3D Card Showcase */}
+        <div className="relative flex justify-center items-center">
+          <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-neon-cyan/5 via-transparent to-neon-purple/5 blur-3xl -z-10" />
+          
+          <div className="relative w-full max-w-sm rounded-3xl border border-white/5 bg-zinc-950/30 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl md:p-8">
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <p className="mb-0.5 text-[10px] uppercase tracking-wider text-zinc-500">Featured profile</p>
+                <h2 className="text-lg font-semibold text-white tracking-wide">Premium Web Presence</h2>
+              </div>
+              <div className="flex items-center gap-1.5 rounded-full border border-green-500/20 bg-green-500/10 px-2.5 py-1 text-[11px] text-green-400">
+                <BadgeCheck size={12} />
+                Client ready
+              </div>
+            </div>
+
+            <div className="mb-6 flex justify-center">
+              <Avatar3D />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-white/5 bg-zinc-900/20 p-3.5">
+                <p className="mb-1 text-[9px] uppercase tracking-wider text-zinc-500">Focus</p>
+                <p className="text-xs font-semibold text-white">Conversion design</p>
+              </div>
+              <div className="rounded-xl border border-white/5 bg-zinc-900/20 p-3.5">
+                <p className="mb-1 text-[9px] uppercase tracking-wider text-zinc-500">Stack</p>
+                <p className="text-xs font-semibold text-white">Next.js · Node · Tailwind</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <button
-        onClick={scrollToNext}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 hover:text-neon-cyan transition-colors cursor-pointer"
-        onMouseEnter={textEnter}
-        onMouseLeave={textLeave}
-      >
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
-        <ArrowDown size={20} className="animate-bounce" />
-      </button>
-
-      {/* Bottom Line */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
     </section>
   );
 };

@@ -1,3 +1,5 @@
+"use client";
+
 import { Github, Linkedin, Twitter, Heart, ArrowUp } from "lucide-react";
 import { useCursor } from "../context/CursorContext";
 
@@ -10,9 +12,9 @@ const Footer = () => {
   };
 
   const socialLinks = [
-    { icon: <Github size={18} />, href: "#", label: "GitHub" },
-    { icon: <Linkedin size={18} />, href: "#", label: "LinkedIn" },
-    { icon: <Twitter size={18} />, href: "#", label: "Twitter" },
+    { icon: <Github size={16} />, href: "#", label: "GitHub" },
+    { icon: <Linkedin size={16} />, href: "#", label: "LinkedIn" },
+    { icon: <Twitter size={16} />, href: "#", label: "Twitter" },
   ];
 
   const navLinks = [
@@ -24,10 +26,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative pt-16 pb-8 px-4 border-t border-zinc-800/50">
-      {/* Gradient line at top */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-cyan/30 to-transparent" />
-
+    <footer className="relative pt-16 pb-8 px-6 border-t border-white/5 bg-[#030303]">
       <div className="max-w-6xl mx-auto">
         {/* Main Footer Content */}
         <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
@@ -41,18 +40,17 @@ const Footer = () => {
             >
               KJ<span className="text-neon-cyan">.</span>
             </a>
-            <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-              Crafting exceptional digital experiences with passion and precision.
-              Let's build something amazing together.
+            <p className="text-zinc-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              Building premium web experiences that look sharp, feel fast, and help businesses win trust.
             </p>
             {/* Social Links */}
-            <div className="flex gap-3">
+            <div className="flex gap-2.5">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-neon-cyan hover:border-neon-cyan/30 hover:bg-neon-cyan/10 hover:-translate-y-1 transition-all duration-300"
+                  className="w-9 h-9 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-zinc-400 hover:text-neon-cyan hover:border-neon-cyan/25 hover:bg-neon-cyan/5 hover:-translate-y-0.5 transition-all duration-300"
                   onMouseEnter={textEnter}
                   onMouseLeave={textLeave}
                 >
@@ -64,17 +62,17 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-medium mb-4">Quick Links</h4>
+            <h4 className="text-white text-sm font-semibold mb-4 tracking-wide">Quick Links</h4>
             <ul className="space-y-3">
               {navLinks.map((link, index) => (
                 <li key={index}>
                   <a
                     href={link.href}
-                    className="text-zinc-400 text-sm hover:text-neon-cyan transition-colors inline-flex items-center gap-2 group"
+                    className="text-zinc-400 text-xs md:text-sm hover:text-neon-cyan transition-colors inline-flex items-center gap-2 group"
                     onMouseEnter={textEnter}
                     onMouseLeave={textLeave}
                   >
-                    <span className="w-0 h-px bg-neon-cyan group-hover:w-4 transition-all duration-300" />
+                    <span className="w-0 h-px bg-neon-cyan group-hover:w-3 transition-all duration-300" />
                     {link.label}
                   </a>
                 </li>
@@ -84,28 +82,28 @@ const Footer = () => {
 
           {/* Back to Top */}
           <div className="flex flex-col items-center md:items-end">
-            <p className="text-zinc-500 text-sm mb-4">Back to top</p>
+            <p className="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-4">Back to top</p>
             <button
               onClick={scrollToTop}
-              className="w-12 h-12 rounded-xl bg-white/5 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-neon-cyan hover:border-neon-cyan/30 hover:bg-neon-cyan/10 hover:-translate-y-1 active:scale-95 transition-all duration-300"
+              className="w-10 h-10 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-zinc-400 hover:text-neon-cyan hover:border-neon-cyan/25 hover:bg-neon-cyan/5 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
               onMouseEnter={textEnter}
               onMouseLeave={textLeave}
             >
-              <ArrowUp size={20} />
+              <ArrowUp size={18} />
             </button>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-zinc-800/50">
+        <div className="pt-8 border-t border-white/5">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-zinc-500 text-sm">
+            <p className="text-zinc-500 text-xs">
               © {currentYear} Kishan Jangid. All rights reserved.
             </p>
-            <p className="text-zinc-500 text-sm flex items-center gap-1.5">
+            <p className="text-zinc-500 text-xs flex items-center gap-1.5 font-light">
               Crafted with{" "}
-              <Heart size={14} className="text-red-500 fill-red-500" /> using
-              React & Tailwind CSS
+              <Heart size={12} className="text-red-500 fill-red-500" /> using
+              Next.js & Tailwind CSS
             </p>
           </div>
         </div>
