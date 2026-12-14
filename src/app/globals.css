@@ -10,6 +10,10 @@
   
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
+
+  --shadow-glow-cyan: 0 0 20px rgba(0, 245, 255, 0.25);
+  --shadow-glow-cyan-lg: 0 0 35px rgba(0, 245, 255, 0.35), 0 0 70px rgba(0, 245, 255, 0.15);
+  --shadow-glow-purple: 0 0 20px rgba(112, 0, 255, 0.25);
 }
 
 html,
@@ -94,7 +98,7 @@ body::-webkit-scrollbar-thumb:hover {
     rgba(0, 245, 255, 0.2) 80%,
     transparent 100%
   );
-  margin: 4rem auto;
+  margin: 0 auto;
   max-width: 60%;
 }
 

@@ -15,13 +15,13 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-24 lg:py-32 px-6 relative overflow-hidden">
+    <section id="about" className="py-16 lg:py-20 px-6 relative overflow-hidden scroll-mt-16">
       {/* Section divider */}
-      <div className="section-divider mb-20" />
+      <div className="section-divider mb-12 lg:mb-16" />
 
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <span className="text-neon-cyan text-xs tracking-[0.3em] uppercase mb-3 block">
             Get to know me
           </span>
@@ -45,9 +45,9 @@ const About = () => {
           >
             <p className="text-base md:text-lg text-zinc-300 leading-relaxed font-light">
               I&apos;m a passionate{" "}
-              <span className="text-white font-medium">Full Stack Developer</span> based in India,
-              with a deep love for creating digital experiences that are not just functional,
-              but truly memorable.
+              <span className="text-white font-medium">Full Stack &amp; Shopify Developer</span>{" "}
+              based in India, with a deep love for creating digital experiences and e-commerce
+              storefronts that are not just functional, but built to convert.
             </p>
 
             <p className="text-zinc-400 text-sm md:text-base leading-relaxed font-light">
@@ -69,7 +69,7 @@ const About = () => {
                 Currently working with
               </p>
               <div className="flex flex-wrap gap-2">
-                {["React", "Next.js", "TypeScript", "Node.js", "Tailwind", "PostgreSQL"].map(
+                {["Shopify", "Liquid", "React", "Next.js", "TypeScript", "Node.js", "Tailwind", "PostgreSQL"].map(
                   (tech) => (
                     <span
                       key={tech}

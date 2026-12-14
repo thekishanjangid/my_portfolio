@@ -6,7 +6,7 @@ import Avatar3D from "./Avatar3D";
 import { useCursor } from "../context/CursorContext";
 import { motion } from "framer-motion";
 
-const roles = ["Full Stack Developer", "UI/UX Designer", "Problem Solver", "Creative Technologist"];
+const roles = ["Full Stack Developer", "Shopify Developer", "E-commerce Specialist", "UI/UX Designer"];
 const proofPoints = [
   { value: "5+", label: "years building products" },
   { value: "50+", label: "interfaces shipped" },
@@ -14,10 +14,10 @@ const proofPoints = [
 ];
 const techStack = [
   { name: "React", x: "8%", y: "20%", delay: 0 },
-  { name: "Node", x: "85%", y: "15%", delay: 1 },
+  { name: "Shopify", x: "85%", y: "15%", delay: 1 },
   { name: "TypeScript", x: "6%", y: "70%", delay: 2 },
   { name: "Next.js", x: "82%", y: "65%", delay: 0.5 },
-  { name: "PostgreSQL", x: "3%", y: "45%", delay: 1.5 },
+  { name: "Liquid", x: "3%", y: "45%", delay: 1.5 },
   { name: "Tailwind", x: "88%", y: "42%", delay: 2.5 },
 ];
 
@@ -56,7 +56,7 @@ const Hero = () => {
   }, [displayText, isDeleting, currentRoleIndex]);
 
   return (
-    <section className="relative min-h-screen px-6 pt-28 pb-12 flex items-center justify-center">
+    <section className="relative min-h-screen px-6 pt-24 pb-10 flex items-center justify-center">
       {/* Decorative Grid Overlay */}
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none"
@@ -67,11 +67,11 @@ const Hero = () => {
         }}
       />
 
-      {/* Floating Tech Stack Pills (GPU accelerated) */}
+      {/* Floating Tech Stack Pills (GPU accelerated, xl+ only to avoid overlap) */}
       {techStack.map((tech, index) => (
         <motion.div
           key={index}
-          className="absolute hidden items-center gap-2 rounded-full border border-white/5 bg-zinc-950/40 backdrop-blur-xs px-3.5 py-1.5 text-[11px] text-zinc-500 lg:flex"
+          className="absolute hidden items-center gap-2 rounded-full border border-white/5 bg-zinc-950/40 backdrop-blur-xs px-3.5 py-1.5 text-[11px] text-zinc-500 xl:flex"
           style={{
             left: tech.x,
             top: tech.y,
@@ -130,7 +130,7 @@ const Hero = () => {
           {/* Typing Role Selector */}
           <div className="mb-6 inline-flex h-10 items-center justify-center rounded-full border border-white/5 bg-zinc-900/30 px-5 py-2">
             <span className="text-sm font-light text-zinc-500">{"<"}</span>
-            <span className="mx-2 min-w-[15ch] font-mono text-sm font-medium text-neon-cyan">
+            <span className="mx-2 min-w-[22ch] text-center font-mono text-sm font-medium text-neon-cyan">
               {displayText}
               <span className="inline-block h-3.5 w-0.5 animate-pulse align-middle bg-neon-cyan ml-0.5" />
             </span>
@@ -138,9 +138,9 @@ const Hero = () => {
           </div>
 
           <p className="mx-auto mb-8 max-w-lg text-sm leading-relaxed text-zinc-400 lg:mx-0">
-            I design and build polished websites and web apps that help teams look credible,
-            convert better, and move faster. The focus is always the same: clean UX,
-            reliable engineering, and a premium finish.
+            I design and build high-converting Shopify storefronts, custom web apps, and
+            polished digital experiences that help brands look credible, sell more, and
+            move faster.
           </p>
 
           {/* Call to Actions */}
@@ -228,7 +228,7 @@ const Hero = () => {
               </div>
               <div className="rounded-xl border border-white/5 bg-zinc-900/20 p-3.5">
                 <p className="mb-1 text-[9px] uppercase tracking-wider text-zinc-500">Stack</p>
-                <p className="text-xs font-semibold text-white">Next.js · Node · Tailwind</p>
+                <p className="text-xs font-semibold text-white">Shopify · Next.js · Node</p>
               </div>
             </div>
           </div>

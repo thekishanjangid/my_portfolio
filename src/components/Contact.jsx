@@ -41,16 +41,16 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-24 lg:py-32 px-6 relative overflow-hidden">
+    <section id="contact" className="py-16 lg:py-20 px-6 relative overflow-hidden scroll-mt-16">
       {/* Section divider */}
-      <div className="section-divider mb-20" />
+      <div className="section-divider mb-12 lg:mb-16" />
 
       {/* Background Elements */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-neon-purple/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <span className="text-neon-cyan text-xs tracking-[0.3em] uppercase mb-3 block">
             Get in Touch
           </span>
@@ -69,13 +69,13 @@ const Contact = () => {
 
         {/* Main CTA - Email */}
         <motion.div 
-          className="mb-12"
+          className="mb-8"
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
-          <div className="relative p-8 md:p-12 bg-zinc-900/10 backdrop-blur-md border border-white/5 rounded-3xl overflow-hidden group hover:border-neon-cyan/20 transition-all duration-300">
+          <div className="relative p-7 md:p-10 bg-zinc-900/10 backdrop-blur-md border border-white/5 rounded-3xl overflow-hidden group hover:border-neon-cyan/20 transition-all duration-300">
             {/* Background glow on hover */}
             <div className="absolute inset-0 bg-gradient-to-br from-neon-cyan/3 to-neon-purple/3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
@@ -85,14 +85,14 @@ const Contact = () => {
               </p>
               <a
                 href={`mailto:${email}`}
-                className="text-xl sm:text-2xl md:text-3xl font-semibold text-white hover:text-neon-cyan transition-colors inline-flex items-center gap-2.5 group/link"
+                className="relative text-lg sm:text-2xl md:text-3xl font-semibold text-white hover:text-neon-cyan transition-colors inline-flex items-center justify-center break-all group/link"
                 onMouseEnter={textEnter}
                 onMouseLeave={textLeave}
               >
-                {email}
+                <span>{email}</span>
                 <ArrowUpRight
-                  size={24}
-                  className="text-neon-cyan opacity-0 -translate-x-1 translate-y-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 group-hover/link:translate-y-0 transition-all duration-350"
+                  size={22}
+                  className="hidden sm:block absolute -right-8 text-neon-cyan opacity-0 -translate-x-1 translate-y-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 group-hover/link:translate-y-0 transition-all duration-300"
                 />
               </a>
 
@@ -123,7 +123,7 @@ const Contact = () => {
 
         {/* Contact Methods Grid */}
         <motion.div 
-          className="grid md:grid-cols-3 gap-4 mb-12"
+          className="grid sm:grid-cols-2 gap-4 mb-10"
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -190,7 +190,7 @@ const Contact = () => {
         </motion.div>
 
         {/* Availability Badge */}
-        <div className="mt-16 text-center">
+        <div className="mt-10 text-center">
           <div className="inline-flex items-center gap-3 px-6 py-2.5 bg-gradient-to-r from-neon-cyan/5 to-neon-purple/5 border border-neon-cyan/15 rounded-full">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />

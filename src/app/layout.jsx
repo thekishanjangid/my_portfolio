@@ -15,8 +15,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata = {
-  title: 'Kishan Jangid | Full Stack Developer & UI/UX Designer',
-  description: 'I design and build polished websites and web apps that help teams look credible, convert better, and move faster.',
+  title: 'Kishan Jangid | Full Stack & Shopify Developer',
+  description:
+    'Full Stack & Shopify Developer specializing in high-converting Shopify 2.0 storefronts, Liquid theme customization, and modern Next.js web applications.',
 };
 
 export default function RootLayout({ children }) {

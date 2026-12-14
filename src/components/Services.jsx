@@ -71,14 +71,17 @@ const Services = () => {
   const { textEnter, textLeave } = useCursor();
 
   return (
-    <section id="services" className="py-24 lg:py-32 px-6 relative overflow-hidden">
+    <section id="services" className="py-16 lg:py-20 px-6 relative overflow-hidden scroll-mt-16">
+      {/* Section divider */}
+      <div className="section-divider mb-12 lg:mb-16" />
+
       {/* Background accent */}
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-neon-purple/5 blur-[120px] rounded-full -translate-y-1/2 pointer-events-none" />
       <div className="absolute top-1/3 right-0 w-80 h-80 bg-neon-cyan/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <span className="text-neon-cyan text-xs tracking-[0.3em] uppercase mb-3 block">
             What Clients Get
           </span>
@@ -151,7 +154,7 @@ const Services = () => {
         </motion.div>
 
         {/* CTA */}
-        <div className="text-center mt-16">
+        <div className="text-center mt-12">
           <p className="text-zinc-400 text-sm font-light mb-6">
             Need a site that feels like a premium brand experience? Let’s talk.
           </p>

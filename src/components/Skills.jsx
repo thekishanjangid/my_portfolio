@@ -5,8 +5,39 @@ import { motion } from "framer-motion";
 
 const skillCategories = [
   {
-    title: "Frontend",
+    title: "Shopify & E-commerce",
     color: "cyan",
+    skills: [
+      { name: "Shopify Development", level: 95 },
+      { name: "Shopify Liquid", level: 92 },
+      { name: "Shopify Theme Customization", level: 94 },
+      { name: "Shopify 2.0", level: 92 },
+      { name: "E-commerce Development", level: 94 },
+    ],
+  },
+  {
+    title: "Shopify Store Operations",
+    color: "purple",
+    skills: [
+      { name: "Shopify Store Setup", level: 95 },
+      { name: "Shopify CLI", level: 88 },
+      { name: "Product Management", level: 92 },
+      { name: "CSV Import / Export", level: 94 },
+    ],
+  },
+  {
+    title: "Client & Project Delivery",
+    color: "cyan",
+    skills: [
+      { name: "Client Handling", level: 95 },
+      { name: "Client Communication", level: 94 },
+      { name: "Requirement Analysis", level: 91 },
+      { name: "Project Management", level: 92 },
+    ],
+  },
+  {
+    title: "Frontend",
+    color: "purple",
     skills: [
       { name: "React", level: 95 },
       { name: "Next.js", level: 90 },
@@ -17,7 +48,7 @@ const skillCategories = [
   },
   {
     title: "Backend",
-    color: "purple",
+    color: "cyan",
     skills: [
       { name: "Node.js", level: 90 },
       { name: "Express", level: 88 },
@@ -28,7 +59,7 @@ const skillCategories = [
   },
   {
     title: "Database & Tools",
-    color: "cyan",
+    color: "purple",
     skills: [
       { name: "PostgreSQL", level: 85 },
       { name: "MongoDB", level: 88 },
@@ -43,13 +74,16 @@ const Skills = () => {
   const { textEnter, textLeave } = useCursor();
 
   return (
-    <section id="skills" className="py-24 lg:py-32 px-6 relative overflow-hidden">
+    <section id="skills" className="py-16 lg:py-20 px-6 relative overflow-hidden scroll-mt-16">
+      {/* Section divider */}
+      <div className="section-divider mb-12 lg:mb-16" />
+
       {/* Background Elements */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-neon-purple/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <span className="text-neon-cyan text-xs tracking-[0.3em] uppercase mb-3 block">
             My Expertise
           </span>
@@ -61,15 +95,15 @@ const Skills = () => {
             Technical <span className="text-gradient-cyan-purple">Skills</span>
           </h2>
           <p className="text-zinc-400 max-w-xl mx-auto text-sm md:text-base font-light">
-            A comprehensive toolkit refined through years of building production applications.
+            A comprehensive toolkit spanning Shopify e-commerce, full-stack engineering, and client delivery.
           </p>
         </div>
 
         {/* Skills Categories */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillCategories.map((category, categoryIndex) => (
-            <div key={categoryIndex} className="relative">
-              <div className="p-6 bg-zinc-900/10 backdrop-blur-md border border-white/5 rounded-2xl hover:border-white/10 transition-colors duration-300">
+            <div key={category.title} className="relative h-full">
+              <div className="h-full p-6 bg-zinc-900/10 backdrop-blur-md border border-white/5 rounded-2xl hover:border-white/10 transition-colors duration-300 flex flex-col">
                 {/* Category Header */}
                 <div className="flex items-center gap-3 mb-6">
                   <div
