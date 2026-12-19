@@ -1,1 +1,1 @@
-self.__REACT_LOADABLE_MANIFEST="{}";
+self.__REACT_LOADABLE_MANIFEST="{\"components/Avatar3D.jsx -> ./avatar3d/createAvatarScene\":{\"id\":\"components/Avatar3D.jsx -> ./avatar3d/createAvatarScene\",\"files\":[\"static/chunks/_app-pages-browser_src_components_avatar3d_createAvatarScene_js.js\"]}}"

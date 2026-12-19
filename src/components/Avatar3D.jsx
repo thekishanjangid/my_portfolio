@@ -1,73 +1,79 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
 const Avatar3D = () => {
-  const containerRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
+  const stageRef = useRef(null);
+  const [isLive, setIsLive] = useState(false);
+  const reduceMotion = useReducedMotion();
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  useEffect(() => {
+    let cancelled = false;
+    let avatar = null;
+    const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Smooth, lifelike spring physics for responsive 3D tilt rotation
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [15, -15]), { stiffness: 150, damping: 20 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-15, 15]), { stiffness: 150, damping: 20 });
+    // three.js is only fetched here, after the hero has painted its poster.
+    (async () => {
+      try {
+        const { createAvatarScene } = await import("./avatar3d/createAvatarScene");
+        if (cancelled) return;
+        const created = await createAvatarScene({
+          host: stageRef.current,
+          interactive: hasMouse,
+          animated: !reduceMotion,
+          lowPower: !hasMouse,
+          onReady: () => !cancelled && setIsLive(true),
+          onLost: () => !cancelled && setIsLive(false),
+        });
+        if (cancelled) created.dispose();
+        else avatar = created;
+      } catch {
+        // No WebGL or a failed download: the poster simply stays in place.
+      }
+    })();
 
-  const handleMouseMove = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left - width / 2;
-    const mouseY = e.clientY - rect.top - height / 2;
-    x.set(mouseX / width);
-    y.set(mouseY / height);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    x.set(0);
-    y.set(0);
-  };
+    return () => {
+      cancelled = true;
+      avatar?.dispose();
+      setIsLive(false);
+    };
+  }, [reduceMotion]);
 
   return (
-    <div
-      ref={containerRef}
-      className="relative w-72 h-72 md:w-96 md:h-96 select-none flex items-center justify-center cursor-pointer"
-      style={{ perspective: 1000 }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
+    <div className="relative w-72 h-72 md:w-96 md:h-96 select-none flex items-center justify-center cursor-pointer">
       {/* Ambient glow behind avatar */}
       <div className="absolute inset-[-10%] rounded-full bg-gradient-to-br from-neon-cyan/15 via-transparent to-neon-purple/15 blur-3xl pointer-events-none" />
 
-      {/* Float & 3D Tilt animation wrapper */}
       <motion.div
-        className="w-full h-full relative rounded-full overflow-hidden border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.6)] group bg-zinc-950"
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        animate={{ y: [0, -10, 0] }}
-        transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+        className="w-full h-full relative rounded-full overflow-hidden border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.6)] bg-zinc-950"
+        animate={reduceMotion ? { y: 0 } : { y: [0, -10, 0] }}
+        transition={reduceMotion ? { duration: 0 } : { repeat: Infinity, duration: 5, ease: "easeInOut" }}
       >
+        {/* Studio backdrop: lifts the dark hair and hoodie off the background */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 50% at 22% 38%, rgba(0,245,255,0.13), transparent 70%), radial-gradient(60% 55% at 82% 55%, rgba(112,0,255,0.17), transparent 70%), radial-gradient(75% 65% at 50% 42%, #14161d 0%, #08090d 62%, #040406 100%)",
+          }}
+        />
+
+        {/* Still of the 3D scene: first paint, and the fallback without WebGL */}
         <Image
-          src="/avatar_with_eyes.jpg"
+          src="/avatar3d/poster.webp"
           alt="Kishan Jangid"
           fill
           sizes="(max-width: 768px) 288px, 384px"
           priority
-          className="object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-500"
+          className={`object-cover transition-opacity duration-300 ${isLive ? "opacity-0 delay-300" : "opacity-100"}`}
         />
 
-        {/* Subtle lens reflection sheen (hover-activated) */}
-        {isHovered && (
-          <div className="absolute inset-0 pointer-events-none opacity-20 bg-gradient-to-tr from-transparent via-white/10 to-transparent transition-opacity duration-300 animate-pulse" />
-        )}
+        <div
+          ref={stageRef}
+          className={`absolute inset-0 transition-opacity duration-500 ${isLive ? "opacity-100" : "opacity-0"}`}
+        />
       </motion.div>
     </div>
   );
